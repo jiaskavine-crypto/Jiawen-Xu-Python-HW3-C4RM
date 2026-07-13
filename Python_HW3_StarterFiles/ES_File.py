@@ -11,5 +11,10 @@ def ES(losses, confidence=.95, VaR=None):
     :return: Expected Shortfall as the average of losses exceeding VaR
     """
 
-    es_value = 90
+    if VaR is None:
+
+        VaR = np.percentile(losses, 100 * confidence)
+
+    es_value = np.mean(losses[losses > VaR])
+
     return es_value

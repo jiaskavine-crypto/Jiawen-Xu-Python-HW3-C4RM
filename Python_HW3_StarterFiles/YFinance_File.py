@@ -1,13 +1,32 @@
 import numpy as np
 import pandas as pd
+import yfinance as yf
 
 def YahooData2returns(YahooData=None,symbol='AAPL'):
-    # Input:
-    # YahooData = data from Yahoo Finance
-    # Output:
-    # returns = array of returns
-    # Steps:
-    # Extract 'Close' and symbol (This is a 2d column. Demo below.)
-    # Calculate and return the lagged returns
-    returns = np.array([0.01      , 0.00990099])
+    # Download data
+
+    if YahooData is None:
+
+        YahooData = yf.download(symbol)
+
+    # Extract 'Close' column
+
+    prices = YahooData['Close']
+
+    # Extract the symbol column if Close is 2D
+
+    if isinstance(prices, pd.DataFrame):
+
+        prices = prices[symbol]
+
+    # Transform prices into a simple array
+
+    pricevec = prices.values
+
+    # Calculate returns
+
+    n = len(pricevec)
+
+    returns = pricevec[1:n] / pricevec[:n-1] - 1
+
     return returns
